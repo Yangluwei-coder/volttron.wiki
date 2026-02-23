@@ -89,7 +89,7 @@ Consider the example of a light entity. The existing Home Assistant driver manag
 
 ### Write for Light
 
-
+<img width="512" height="142" alt="pic1" src="https://github.com/user-attachments/assets/4d986199-0c69-41cf-8a5f-5cc287cea773" />
 
 ### Current API Service Call Design
 
@@ -478,8 +478,9 @@ Under the new architecture, every write request follows a consistent execution p
 
 <p id="gdcalert2" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image2.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert3">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
 
+<img width="512" height="84" alt="pic2" src="https://github.com/user-attachments/assets/0124ad6f-23bc-47d2-868d-881bf50a3402" />
 
-![alt_text](images/image2.png "image_tooltip")
+
 Execution Stages
 
 
