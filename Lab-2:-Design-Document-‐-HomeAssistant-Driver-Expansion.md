@@ -827,7 +827,7 @@ This appendix provides current-state workflow evidence referenced in the main de
 
 ---
 
-## 1. Current Workflow
+## Current Workflow
 
 ### On-demand Read
 
@@ -846,10 +846,11 @@ def get_point(self, point_name):
         # Get attribute value or default to 0
         value = entity_data.get("attributes", {}).get(f"{register.point_name}", 0)
         return value
-Periodic Read
+
+### Periodic Read
 <img width="512" height="298" alt="pic4" src="https://github.com/user-attachments/assets/99804447-7eef-4148-abe1-b22dd702ea98" />
 
-Python
+```Python
 def _scrape_all(self):
     result = {}
     read_registers = self.get_registers_by_type("byte", True)
@@ -863,11 +864,11 @@ def _scrape_all(self):
             # ... (remaining logic)
 Note: Read workflows above are documented for completeness but are not modified in this sprint.
 
-2. Current Write Logic
+### Current Write Logic
 Write for Light
 The current implementation only supports basic state changes for light entities.
 
-Python
+```Python
 def _set_point(self, point_name, value):
     register = self.get_register_by_name(point_name)
     if register.read_only:
@@ -885,10 +886,10 @@ def _set_point(self, point_name, value):
                     self.turn_on_lights(register.entity_id)
                 elif register.value == 0:
                     self.turn_off_lights(register.entity_id)
-3. Current API Service Call Design
+## Current API Service Call Design
 The following methods demonstrate the hardcoded nature of the current service call implementation.
 
-Python
+```Python
 def _post_method(url, headers, data, operation_description):
     err = None
     try:
