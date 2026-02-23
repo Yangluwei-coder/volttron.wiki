@@ -475,7 +475,7 @@ Under the new architecture, every write request follows a consistent execution p
     * `service_domain`
     * `service_name`
     * `payload`
-* `description`	
+    * `description`	
 
 * **Execute**
 
