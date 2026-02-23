@@ -834,7 +834,7 @@ This appendix provides current-state workflow evidence referenced in the main de
 <img width="512" height="233" alt="pic3" src="https://github.com/user-attachments/assets/ded88b30-9720-4ced-b6f1-2bc0e8f5625b" />
 
 
-```python
+```
 def get_point(self, point_name):
     register = self.get_register_by_name(point_name)
     entity_data = self.get_entity_data(register.entity_id)
@@ -846,11 +846,12 @@ def get_point(self, point_name):
         # Get attribute value or default to 0
         value = entity_data.get("attributes", {}).get(f"{register.point_name}", 0)
         return value
+```
 
 ### Periodic Read
 <img width="512" height="298" alt="pic4" src="https://github.com/user-attachments/assets/99804447-7eef-4148-abe1-b22dd702ea98" />
 
-```Python
+```
 def _scrape_all(self):
     result = {}
     read_registers = self.get_registers_by_type("byte", True)
@@ -862,13 +863,14 @@ def _scrape_all(self):
         try:
             entity_data = self.get_entity_data(entity_id)  # Using Entity ID to get data
             # ... (remaining logic)
+```
 Note: Read workflows above are documented for completeness but are not modified in this sprint.
 
 ### Current Write Logic
 Write for Light
 The current implementation only supports basic state changes for light entities.
 
-```Python
+```
 def _set_point(self, point_name, value):
     register = self.get_register_by_name(point_name)
     if register.read_only:
@@ -886,10 +888,12 @@ def _set_point(self, point_name, value):
                     self.turn_on_lights(register.entity_id)
                 elif register.value == 0:
                     self.turn_off_lights(register.entity_id)
+```
+
 ## Current API Service Call Design
 The following methods demonstrate the hardcoded nature of the current service call implementation.
 
-```Python
+```
 def _post_method(url, headers, data, operation_description):
     err = None
     try:
@@ -919,3 +923,4 @@ def set_input_boolean(self, entity_id, state):
     }
     payload = {"entity_id": entity_id}
     response = requests.post(url, headers=headers, json=payload)
+```
