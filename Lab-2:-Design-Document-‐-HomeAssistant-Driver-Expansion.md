@@ -91,13 +91,6 @@ Consider the example of a light entity. The existing Home Assistant driver manag
 
 
 
-<p id="gdcalert1" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image1.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert2">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image1.png "image_tooltip")
-
-
-
 ### Current API Service Call Design
 
 The current workflow defines how points are read and written, but write operations also depend on an API call layer that translates driver actions into Home Assistant service requests. In the current implementation, Home Assistant service calls are partly centralized but still distributed across multiple domain-specific helper methods. Most methods build URLs and headers locally and then call `_post_method`, while some paths (such as `set_input_boolean`) make direct `requests.post` calls and handle responses separately. 
