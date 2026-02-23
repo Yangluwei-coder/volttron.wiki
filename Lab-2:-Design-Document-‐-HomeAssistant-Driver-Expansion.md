@@ -821,17 +821,100 @@ To reduce rollout risk while introducing the new handler-based architecture, we 
 <details>
 <summary><b>Appendix A: Current Workflow Diagrams and Code Blocks</b></summary>
 
-<p style="color: red; font-weight: bold">>>>>>  gd2md-html alert:  ERRORs: 0; WARNINGs: 0; ALERTS: 1.</p>
-<ul style="color: red; font-weight: bold"><li>See top comment block for details on ERRORs and WARNINGs. <li>In the converted Markdown or HTML, search for inline alerts that start with >>>>>  gd2md-html alert:  for specific instances that need correction.</ul>
+# Appendix A: Current Workflow Diagrams and Code Blocks
 
-<p style="color: red; font-weight: bold">Links to alert messages:</p><a href="#gdcalert1">alert1</a>
+This appendix provides current-state workflow evidence referenced in the main design document.
 
-<p style="color: red; font-weight: bold">>>>>> PLEASE check and correct alert issues and delete this message and the inline alerts.<hr></p>
+---
+
+## 1. Current Workflow
+
+### On-demand Read
+
+<img width="512" height="233" alt="pic3" src="https://github.com/user-attachments/assets/ded88b30-9720-4ced-b6f1-2bc0e8f5625b" />
 
 
+```python
+def get_point(self, point_name):
+    register = self.get_register_by_name(point_name)
+    entity_data = self.get_entity_data(register.entity_id)
+    
+    if register.point_name == "state":
+        result = entity_data.get("state", None)
+        return result
+    else:
+        # Get attribute value or default to 0
+        value = entity_data.get("attributes", {}).get(f"{register.point_name}", 0)
+        return value
+Periodic Read
+<img width="512" height="298" alt="pic4" src="https://github.com/user-attachments/assets/99804447-7eef-4148-abe1-b22dd702ea98" />
 
-<p id="gdcalert1" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image1.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert2">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
+Python
+def _scrape_all(self):
+    result = {}
+    read_registers = self.get_registers_by_type("byte", True)
+    write_registers = self.get_registers_by_type("byte", False)
 
+    for register in read_registers + write_registers:
+        entity_id = register.entity_id
+        entity_point = register.entity_point
+        try:
+            entity_data = self.get_entity_data(entity_id)  # Using Entity ID to get data
+            # ... (remaining logic)
+Note: Read workflows above are documented for completeness but are not modified in this sprint.
 
-![alt_text](images/image1.png "image_tooltip")
+2. Current Write Logic
+Write for Light
+The current implementation only supports basic state changes for light entities.
 
+Python
+def _set_point(self, point_name, value):
+    register = self.get_register_by_name(point_name)
+    if register.read_only:
+        raise IOError(
+            "Trying to write to a point configured read only: " + point_name)
+    
+    register.value = register.reg_type(value)  # setting the value
+    entity_point = register.entity_point
+    
+    # Changing lights values in home assistant based off of register value.
+    if "light." in register.entity_id:
+        if entity_point == "state":
+            if isinstance(register.value, int) and register.value in [0, 1]:
+                if register.value == 1:
+                    self.turn_on_lights(register.entity_id)
+                elif register.value == 0:
+                    self.turn_off_lights(register.entity_id)
+3. Current API Service Call Design
+The following methods demonstrate the hardcoded nature of the current service call implementation.
+
+Python
+def _post_method(url, headers, data, operation_description):
+    err = None
+    try:
+        response = requests.post(url, headers=headers, json=data)
+        if response.status_code == 200:
+            _log.info(f"Success: {operation_description}")
+        else:
+            err = f"Failed to {operation_description}. Status code: {response.status_code}. " \
+                  f"Response: {response.text}"
+    except Exception as e:
+        _log.error(f"Error during {operation_description}: {e}")
+
+def turn_off_lights(self, entity_id):
+    url = f"http://{self.ip_address}:{self.port}/api/services/light/turn_off"
+    headers = {
+        "Authorization": f"Bearer {self.access_token}",
+        "Content-Type": "application/json",
+    }
+    # Payload and call follow...
+
+def set_input_boolean(self, entity_id, state):
+    service = 'turn_on' if state == 'on' else 'turn_off'
+    url = f"http://{self.ip_address}:{self.port}/api/services/input_boolean/{service}"
+    headers = {
+        "Authorization": f"Bearer {self.access_token}",
+        "Content-Type": "application/json",
+    }
+    payload = {"entity_id": entity_id}
+    response = requests.post(url, headers=headers, json=payload)
