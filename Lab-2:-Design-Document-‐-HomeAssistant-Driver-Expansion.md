@@ -89,7 +89,8 @@ Consider the example of a light entity. The existing Home Assistant driver manag
 
 ### Write for Light
 
-<img width="512" height="142" alt="pic1" src="https://github.com/user-attachments/assets/4d986199-0c69-41cf-8a5f-5cc287cea773" />
+<img width="100%" height=auto alt="mermaid-diagram-2026-02-22-174106" src="https://github.com/user-attachments/assets/6ef43c96-7ff3-4340-9f33-e09fb84dcd77" />
+
 
 ### Current API Service Call Design
 
@@ -332,16 +333,13 @@ For backward compatibility, handlers for existing writable domains (`light`, `cl
 
 ### Fan as Pilot Domain
 
-fan is selected as the pilot domain to validate that the new handler-registry architecture can support a genuinely new control category without adding more core branching in _set_point. It is a good pilot because it introduces both binary control (state) and range-based control (percentage), which together test the flexibility of domain-level validation and service mapping.
+`fan` is selected as the pilot domain to validate that the new handler-registry architecture can support a genuinely new control category without adding more core branching in `_set_point`. It is a good pilot because it introduces both binary control (state) and range-based control (percentage), which together test the flexibility of domain-level validation and service mapping.
 
 `fan` support focuses on two writable points:
-
-
-
 * state: integer 0/1 mapped to turn_off/turn_on
-* percentage: integer 0..100 mapped to set_percentage (when supported by the target integration)
+* percentage: integer 0..100 mapped to `set_percentage` (when supported by the target integration)
 
-    ```
+```
 class FanHandler(HomeAssistantDomainHandler):
     domain = "fan"
     supported_points = {"state", "percentage"}
@@ -377,13 +375,9 @@ class FanHandler(HomeAssistantDomainHandler):
             }
 ```
 
-
-
 This pilot demonstrates that domain-specific logic is encapsulated in the handler, while the core write flow remains domain-agnostic.
 
 Example service mappings under this design:
-
-
 
 * fan.bedroom, state=1 -> POST /api/services/fan/turn_on
 * fan.bedroom, state=0 -> POST /api/services/fan/turn_off
@@ -399,8 +393,6 @@ The proposed API service-call design standardizes how all domain handlers execut
 
 #### Design Principles
 
-
-
 * Single execution path: all domain handlers use one shared API executor.
 * Normalized operation descriptor: 
 
@@ -411,7 +403,7 @@ The proposed API service-call design standardizes how all domain handlers execut
     * payload
     * description
 
-        ```
+```
 operation = {
     "service_domain": "fan",
     "service_name": "set_percentage",
@@ -427,7 +419,7 @@ operation = {
     * Content-Type: application/json
 * Centralized error handling: non-200 responses and request exceptions are handled uniformly
 
-    ```
+```
 def execute_service(operation):
     url = (
         f"http://{ip_address}:{port}/api/services/"
@@ -442,9 +434,7 @@ def execute_service(operation):
     _post_method(url, headers, operation["payload"], operation["description"])
 ```
 
-
-
-    ```
+```
 def _set_point(point_name, raw_value):
     reg = get_register_by_name(point_name)
     assert_not_read_only(reg)
@@ -466,24 +456,13 @@ def _set_point(point_name, raw_value):
     return value
 ```
 
-
-
-
 ## Proposed Workflow
 
-Under the new architecture, every write request follows a consistent execution path: _set_point orchestrates request processing, domain handlers perform domain-specific validation and mapping, and a shared executor sends standardized Home Assistant API service calls. This workflow keeps control logic extensible while keeping transport/auth/error behavior centralized.
+Under the new architecture, every write request follows a consistent execution path: `_set_point` orchestrates request processing, domain handlers perform domain-specific validation and mapping, and a shared executor sends standardized Home Assistant API service calls. This workflow keeps control logic extensible while keeping transport/auth/error behavior centralized.
 
+<img width="100%" height="auto" alt="mermaid-diagram-2026-02-22-162522" src="https://github.com/user-attachments/assets/4b8e046b-353d-497f-aac5-d7504dff63ec" />
 
-### 
-
-<p id="gdcalert2" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image2.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert3">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-<img width="512" height="84" alt="pic2" src="https://github.com/user-attachments/assets/0124ad6f-23bc-47d2-868d-881bf50a3402" />
-
-
-Execution Stages
-
-
+### Execution Stages
 
 * **Dispatch**
 
@@ -491,14 +470,13 @@ Execution Stages
 
 * **Validate and Map**
 
-The selected handler validates entity_point and value constraints, then returns a normalized operation descriptor:
+    The selected handler validates entity_point and value constraints, then returns a normalized operation descriptor:
 
-
-
-* `service_domain`
-* `service_name`
-* `payload`
+    * `service_domain`
+    * `service_name`
+    * `payload`
 * `description`	
+
 * **Execute**
 
     The shared executor performs `POST /api/services/&lt;domain>/&lt;service>` with standardized headers and returns success or raises a categorized operation error.
@@ -831,7 +809,7 @@ This appendix provides current-state workflow evidence referenced in the main de
 
 ### On-demand Read
 
-<img width="512" height="233" alt="pic3" src="https://github.com/user-attachments/assets/ded88b30-9720-4ced-b6f1-2bc0e8f5625b" />
+<img width="100%" height="auto" alt="mermaid-diagram-2026-02-22-083442" src="https://github.com/user-attachments/assets/47149eae-be3d-43f4-8900-3396863f2ea7" />
 
 
 ```
@@ -849,7 +827,8 @@ def get_point(self, point_name):
 ```
 
 ### Periodic Read
-<img width="512" height="298" alt="pic4" src="https://github.com/user-attachments/assets/99804447-7eef-4148-abe1-b22dd702ea98" />
+<img width="100%" height="auto" alt="mermaid-diagram-2026-02-22-083935" src="https://github.com/user-attachments/assets/ba2f0bd9-e3cf-414f-a19a-c066ac978bf8" />
+
 
 ```
 def _scrape_all(self):
