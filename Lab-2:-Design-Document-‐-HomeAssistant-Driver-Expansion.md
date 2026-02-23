@@ -794,16 +794,13 @@ To reduce rollout risk while introducing the new handler-based architecture, we 
 
 **Future Direction**: Design a lightweight operation-history model (timestamp, target, value, result, error context), define retention and query/reporting interfaces, and evaluate performance impact before adoption.
 
-## Appendices
+# Appendices
 
 <details>
 <summary><b>Appendix A: Current Workflow Diagrams and Code Blocks</b></summary>
 
 # Appendix A: Current Workflow Diagrams and Code Blocks
-
 This appendix provides current-state workflow evidence referenced in the main design document.
-
----
 
 ## Current Workflow
 
@@ -846,7 +843,7 @@ def _scrape_all(self):
 Note: Read workflows above are documented for completeness but are not modified in this sprint.
 
 ### Current Write Logic
-Write for Light
+#### Write for Light
 The current implementation only supports basic state changes for light entities.
 
 ```
