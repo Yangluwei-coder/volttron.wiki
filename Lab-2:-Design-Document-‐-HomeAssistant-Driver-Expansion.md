@@ -84,7 +84,7 @@ VOLTTRON is an open-source, agent-based platform sponsored by the Department of 
 
 ## Current Workflow
 
-Consider the example of a light entity. The existing Home Assistant driver manages lights through three primary functions: get_point for on-demand reads, _scrape_all for periodic reads, and _set_point for controlling writes. While this implementation is functional, the logic for handling write operations is specific to the light domain and is hard-coded within a conditional chain. This structure presents a difficulty for expanding the system to support new domains.
+Consider the example of a light entity. The existing Home Assistant driver manages lights through three primary functions: `get_point` for on-demand reads, `_scrape_all` for periodic reads, and `_set_point` for controlling writes. While this implementation is functional, the logic for handling write operations is specific to the light domain and is hard-coded within a conditional chain. This structure presents a difficulty for expanding the system to support new domains.
 
 
 ### Write for Light
