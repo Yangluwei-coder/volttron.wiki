@@ -590,7 +590,7 @@ In parallel, existing-domain regression checks for `light`, `climate`, and `inpu
 
 **Option 1: Minimal Architectural Change (Hard-coded Logic)** 
 
-This approach involves adding write-access functionality directly into the existing monolithic driver logic without refactoring. While this allows for rapid initial implementation of a single feature, it was rejected due to long-term sustainability concerns. Hard-coding logic for each new device type increases technical debt, creates a fragile codebase, and conflicts with the core architectural goals of extensibility**.**
+This approach involves adding write-access functionality directly into the existing monolithic driver logic without refactoring. While this allows for rapid initial implementation of a single feature, it was rejected due to long-term sustainability concerns. Hard-coding logic for each new device type increases technical debt, creates a fragile codebase, and conflicts with the core architectural goals of extensibility.
 
 **Option 2: Pure Architectural Refactoring (Registry Pattern Only)** 
 
